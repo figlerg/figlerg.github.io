@@ -153,7 +153,13 @@
       {% if entry.abstract %}
         <a class="abstract btn btn-sm z-depth-0" role="button">Abs</a>
       {% endif %}
-      {% if entry.doi %}
+      {% comment %} DOIs not registered yet (see _plugins/doi_check.rb) get no DOI links. {% endcomment %}
+      {% assign doi_key = entry.doi | downcase %}
+      {% assign doi_dead = false %}
+      {% if entry.doi and site.data.doi_unregistered[doi_key] %}
+        {% assign doi_dead = true %}
+      {% endif %}
+      {% if entry.doi and doi_dead == false %}
         <a href="https://doi.org/{{ entry.doi }}" class="btn btn-sm z-depth-0" role="button">DOI</a>
       {% endif %}
       {% if entry.arxiv %}
@@ -178,7 +184,11 @@
           >Cited by {{ oa.count }}</a>
         {% endif %}
       {% endif %}
-      {% if entry.html %}
+      {% assign html_is_dead_doi = false %}
+      {% if doi_dead and entry.html contains 'doi.org/' %}
+        {% assign html_is_dead_doi = true %}
+      {% endif %}
+      {% if entry.html and html_is_dead_doi == false %}
         {% if entry.html contains '://' %}
           <a href="{{ entry.html }}" class="btn btn-sm z-depth-0" role="button">HTML</a>
         {% else %}
