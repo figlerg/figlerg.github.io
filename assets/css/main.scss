@@ -148,3 +148,14 @@ html[data-theme="dark"] {
   margin: 0.5rem auto 0;
   color: var(--global-text-color-light);
 }
+
+/* Blog index while posts are shown in full: a little air before the date line. */
+.post-list .post-full {
+  margin: 0.75rem 0 1rem;
+}
+.post-list .post-full a {
+  color: var(--global-theme-color);
+}
+.post-list .post-full a:hover {
+  text-decoration: underline;
+}

@@ -139,10 +139,14 @@ pagination:
           <a class="post-title" href="{{ post.redirect | relative_url }}">{{ post.title }}</a>
         {% endif %}
       </h3>
-      {% if post.description %}
+      {% comment %} Few posts: show each in full. More than blog_full_text_until: show a preview. {% endcomment %}
+      {% assign full_until = site.blog_full_text_until | default: 0 %}
+      {% if site.posts.size <= full_until %}
+      <div class="post-full">{{ post.content }}</div>
+      {% elsif post.description %}
       <p>{{ post.description }}</p>
       {% else %}
-      <p>{{ post.content | strip_html | truncatewords: 45 }}</p>
+      <p>{{ post.content | strip_html | truncatewords: 80 }}</p>
       {% endif %}
       <p class="post-meta">
         {{ read_time }} min read &nbsp; &middot; &nbsp;
