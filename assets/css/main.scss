@@ -138,3 +138,13 @@ html[data-theme="dark"] {
   color: var(--global-text-color-light, #5b6472);
   background: var(--global-code-bg-color, #eef0f3);
 }
+
+/* Blog index: the AI-free note under "Blog" reads as a subtitle, not a second headline. */
+.header-bar h2 {
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 300;
+  max-width: 40rem;
+  margin: 0.5rem auto 0;
+  color: var(--global-text-color-light);
+}

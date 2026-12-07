@@ -2,7 +2,7 @@
 layout: default
 permalink: /blog/
 title: blog
-nav: false # ausgeblendet, bis es echte Posts gibt
+nav: true # erscheint im Menue automatisch erst, sobald es mindestens einen Post gibt (_includes/header.liquid)
 nav_order: 4
 pagination:
   enabled: true
@@ -139,7 +139,11 @@ pagination:
           <a class="post-title" href="{{ post.redirect | relative_url }}">{{ post.title }}</a>
         {% endif %}
       </h3>
+      {% if post.description %}
       <p>{{ post.description }}</p>
+      {% else %}
+      <p>{{ post.content | strip_html | truncatewords: 45 }}</p>
+      {% endif %}
       <p class="post-meta">
         {{ read_time }} min read &nbsp; &middot; &nbsp;
         {{ post.date | date: '%B %d, %Y' }}

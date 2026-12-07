@@ -57,7 +57,10 @@
 
           <!-- Other pages -->
           {% assign sorted_pages = site.pages | sort: 'nav_order' %}
+          {% assign post_count = site.posts | size %}
           {% for p in sorted_pages %}
+            {% comment %} Hide the blog link until there is at least one post. {% endcomment %}
+            {% if p.title == 'blog' and post_count == 0 %}{% continue %}{% endif %}
             {% if p.nav and p.autogen == null %}
               {% if p.dropdown %}
                 {% assign has_active_child = false %}
