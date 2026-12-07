@@ -121,7 +121,8 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # -----------------------------------------------------------------------------
 
 blog_name: Blog # blog_name will be displayed in your blog page
-blog_description: AI-free zone. This is written by me and me alone, and only reflects my opinions. It is purely my writing and proofread only by me, so take it with a grain of salt.
+blog_full_text_until: 3 # bis zu so vielen Posts steht jeder komplett auf /blog/, danach nur eine Vorschau
+blog_description: AI-free zone. This is written by me and me alone, and only reflects my opinions. Informal and unvetted rambling, so take it with a grain of salt.
 permalink: /blog/:year/:title/
 lsi: false # produce an index for related posts
 

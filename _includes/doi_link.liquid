@@ -1,0 +1,11 @@
+{%- comment -%}
+  Link text to a DOI, or plain text while the DOI is not registered yet
+  (see _plugins/doi_check.rb). Usage:
+    {% include doi_link.liquid doi="10.1109/TCAD.2026.3728141" text="*Paper title*" %}
+{%- endcomment -%}
+{%- assign doi_key = include.doi | downcase -%}
+{%- if site.data.doi_unregistered[doi_key] -%}
+{{ include.text }}
+{%- else -%}
+[{{ include.text }}](https://doi.org/{{ include.doi }})
+{%- endif -%}
