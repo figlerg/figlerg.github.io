@@ -159,3 +159,32 @@ html[data-theme="dark"] {
 .post-list .post-full a:hover {
   text-decoration: underline;
 }
+
+/* DOI button for a DOI that is not registered yet (see _plugins/doi_check.rb). */
+.links a.doi-pending {
+  position: relative;
+  cursor: help;
+  text-decoration: none !important;
+  color: var(--global-text-color-light) !important;
+  border-color: var(--global-divider-color) !important;
+  background: transparent !important;
+}
+.links a.doi-pending .doi-pending-note {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: calc(100% + 4px);
+  z-index: 10;
+  padding: 2px 8px;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  text-transform: none;
+  color: var(--global-text-color);
+  background: var(--global-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 4px;
+}
+.links a.doi-pending:hover .doi-pending-note,
+.links a.doi-pending:focus .doi-pending-note {
+  display: block;
+}

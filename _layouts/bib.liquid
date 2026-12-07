@@ -161,6 +161,11 @@
       {% endif %}
       {% if entry.doi and doi_dead == false %}
         <a href="https://doi.org/{{ entry.doi }}" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      {% elsif entry.doi %}
+        {% comment %} Greyed-out DOI button; clicking (focus) or hovering shows "in publishing". {% endcomment %}
+        <a class="btn btn-sm z-depth-0 doi-pending" role="button" tabindex="0" aria-label="DOI: in publishing">
+          DOI<span class="doi-pending-note">in publishing</span>
+        </a>
       {% endif %}
       {% if entry.arxiv %}
         <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
