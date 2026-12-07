@@ -6,8 +6,10 @@ Usage (from anywhere):
 
 What it does, and nothing more:
   1. Reads your file. The first line starting with "# " is the title.
-  2. Copies the rest of the file, unchanged, into _posts/YYYY-MM-DD-<slug>.md
-     with a small header (title, date) that Jekyll needs.
+  2. Puts the rest of the file, unchanged, into _posts/YYYY-MM-DD-<slug>.md
+     with a small header (title, date) that Jekyll needs. The file can live
+     anywhere; if it is already in _posts/ with a date in its name, it is
+     converted in place.
   3. Shows you what it will do and asks for confirmation.
   4. git add, git commit, git push to main. GitHub Actions then rebuilds
      the site; the post is live a few minutes later.
@@ -49,6 +51,8 @@ def main():
         sys.exit(f"File not found: {source}")
 
     lines = source.read_text(encoding="utf-8").splitlines(keepends=True)
+    if lines and lines[0].strip() == "---":
+        sys.exit("This file already starts with a '---' header, so it looks published already.")
 
     # Find the title: first line that starts with "# ".
     title = None
@@ -61,9 +65,15 @@ def main():
         sys.exit('No title found. The file needs a line like "# My title".')
 
     now = datetime.datetime.now().astimezone()
-    target = POSTS / f"{now:%Y-%m-%d}-{slugify(title)}.md"
-    if target.exists():
-        sys.exit(f"A post with this name already exists: {target.relative_to(REPO)}")
+    in_posts = source.parent == POSTS.resolve()
+    if in_posts and re.match(r"\d{4}-\d{2}-\d{2}-", source.name):
+        # The file already sits in _posts/ with a date in its name: convert it in place.
+        target = source
+    else:
+        # Anywhere else (or undated in _posts/): write a new, dated file in _posts/.
+        target = POSTS / f"{now:%Y-%m-%d}-{slugify(title)}.md"
+        if target.exists():
+            sys.exit(f"A post with this name already exists: {target.relative_to(REPO)}")
 
     header = (
         "---\n"
@@ -81,6 +91,8 @@ def main():
 
     POSTS.mkdir(exist_ok=True)
     target.write_text(header + body, encoding="utf-8")
+    if in_posts and target != source:
+        source.unlink()  # undated file in _posts/ was renamed to the dated one
 
     git("pull", "--ff-only", "origin", BRANCH)
     git("add", str(target.relative_to(REPO)))
